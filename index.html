@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayam Taliwang As'ad - Cita Rasa Lombok di Jantung Cipete</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brick: {
+                            50: '#FDF5F3',
+                            100: '#FAE8E3',
+                            200: '#F5D0C5',
+                            300: '#EA9D8A',
+                            400: '#D96B4F',
+                            500: '#C44D2E',
+                            600: '#A33D22',
+                            700: '#8B3220',
+                            800: '#752B1E',
+                            900: '#63281E',
+                        },
+                        warm: {
+                            50: '#FFF9F5',
+                            100: '#FFF3EB',
+                            200: '#FFE4D0',
+                            300: '#FFD4B0',
+                            400: '#FFB67A',
+                            500: '#FF9244',
+                            600: '#F0741F',
+                            700: '#C75A12',
+                            800: '#9E4711',
+                            900: '#7F3A12',
+                        },
+                        cream: {
+                            50: '#FFFCF7',
+                            100: '#FFF8EC',
+                            200: '#FDF0D9',
+                            300: '#F9E4BE',
+                            400: '#F2D197',
+                        },
+                        charcoal: '#2D2522',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['DM Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg: #FFF8EC;
+            --fg: #2D2522;
+            --muted: #8B7355;
+            --accent: #C44D2E;
+            --accent-warm: #F0741F;
+            --card: #FFFFFF;
+            --border: #E8DDD0;
+            --gold: #C9A227;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Decorative pattern */
+        .pattern-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C44D2E' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hero parallax */
+        .hero-bg {
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(3deg); }
+        }
+
+        @keyframes floatReverse {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(-3deg); }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(196, 77, 46, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(196, 77, 46, 0.5); }
+        }
+
+        .float-1 { animation: float 6s ease-in-out infinite; }
+        .float-2 { animation: floatReverse 7s ease-in-out infinite 0.5s; }
+        .float-3 { animation: float 8s ease-in-out infinite 1s; }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Card hover effects */
+        .menu-card {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(45, 37, 34, 0.15);
+        }
+
+        .menu-card img {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-warm) 100%);
+            background-size: 200% 200%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            background-position: 100% 100%;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(196, 77, 46, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* Gallery image hover */
+        .gallery-item {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(45, 37, 34, 0.7) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* Star rating */
+        .star-filled {
+            color: #F59E0B;
+        }
+
+        /* Decorative elements */
+        .ornament {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        /* Navigation */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link:focus::after {
+            width: 100%;
+        }
+
+        /* Badge */
+        .badge-popular {
+            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* Section divider */
+        .divider-ornament {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .divider-ornament::before,
+        .divider-ornament::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Rating badge */
+        .rating-badge {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+    </style>
+</head>
+<body class="pattern-overlay">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream-100/95 backdrop-blur-md border-b border-cream-300" role="navigation" aria-label="Navigasi utama">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group" aria-label="Ayam Taliwang As'ad - Beranda">
+                    <div class="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-brick-500 to-brick-700 rounded-full flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
+                        <svg class="w-5 h-5 lg:w-6 lg:h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C8.43 2 5.23 3.54 3.01 6L12 22l8.99-16C18.78 3.55 15.57 2 12 2zm0 2c2.45 0 4.68.9 6.4 2.39L12 17.3 5.6 6.39C7.32 4.9 9.55 4 12 4zm0 2c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                        </svg>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span class="font-display text-lg lg:text-xl font-bold text-charcoal">Ayam Taliwang</span>
+                        <span class="block text-xs text-brick-600 font-semibold tracking-wide">AS'AD</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#tentang" class="nav-link text-charcoal font-medium hover:text-brick-600">Tentang</a>
+                    <a href="#menu" class="nav-link text-charcoal font-medium hover:text-brick-600">Menu</a>
+                    <a href="#galeri" class="nav-link text-charcoal font-medium hover:text-brick-600">Galeri</a>
+                    <a href="#ulasan" class="nav-link text-charcoal font-medium hover:text-brick-600">Ulasan</a>
+                    <a href="#kontak" class="nav-link text-charcoal font-medium hover:text-brick-600">Kontak</a>
+                </div>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <a href="tel:081388554140" class="hidden md:flex items-center gap-2 text-brick-600 font-semibold hover:text-brick-700 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                        </svg>
+                        <span>0813-8855-4140</span>
+                    </a>
+                    <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg hover:bg-cream-200 transition-colors" aria-label="Buka menu navigasi" aria-expanded="false">
+                        <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed inset-y-0 right-0 w-72 bg-cream-50 shadow-2xl lg:hidden" role="dialog" aria-modal="true" aria-label="Menu navigasi mobile">
+            <div class="p-6">
+                <button id="closeMobileMenu" class="absolute top-4 right-4 p-2 hover:bg-cream-200 rounded-lg transition-colors" aria-label="Tutup menu">
+                    <svg class="w-6 h-6 text-charcoal" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+                <nav class="mt-12 flex flex-col gap-4">
+                    <a href="#tentang" class="mobile-nav-link py-3 px-4 rounded-lg text-charcoal font-medium hover:bg-cream-200 transition-colors">Tentang Kami</a>
+                    <a href="#menu" class="mobile-nav-link py-3 px-4 rounded-lg text-charcoal font-medium hover:bg-cream-200 transition-colors">Menu</a>
+                    <a href="#galeri" class="mobile-nav-link py-3 px-4 rounded-lg text-charcoal font-medium hover:bg-cream-200 transition-colors">Galeri</a>
+                    <a href="#ulasan" class="mobile-nav-link py-3 px-4 rounded-lg text-charcoal font-medium hover:bg-cream-200 transition-colors">Ulasan</a>
+                    <a href="#kontak" class="mobile-nav-link py-3 px-4 rounded-lg text-charcoal font-medium hover:bg-cream-200 transition-colors">Kontak</a>
+                    <hr class="border-cream-300 my-4">
+                    <a href="tel:081388554140" class="btn-primary text-white font-semibold py-3 px-6 rounded-xl text-center">
+                        Pesan Sekarang
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center pt-16 lg:pt-20 overflow-hidden">
+        <!-- Background with gradient overlay -->
+        <div class="absolute inset-0 hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-br from-cream-100 via-cream-50 to-warm-100"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/20 via-transparent to-transparent"></div>
+        </div>
+
+        <!-- Decorative elements -->
+        <div class="ornament float-1 top-20 right-10 w-32 h-32 rounded-full bg-brick-400 blur-3xl"></div>
+        <div class="ornament float-2 bottom-40 left-10 w-40 h-40 rounded-full bg-warm-400 blur-3xl"></div>
+        <div class="ornament float-3 top-1/2 right-1/4 w-24 h-24 rounded-full bg-brick-300 blur-2xl"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-left order-2 lg:order-1">
+                    <div class="reveal inline-flex items-center gap-2 bg-brick-100 text-brick-700 px-4 py-2 rounded-full mb-6">
+                        <svg class="w-5 h-5 star-filled" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                        <span class="font-semibold text-sm">4.5/5 dari 823 ulasan</span>
+                    </div>
+
+                    <h1 class="reveal reveal-delay-1 font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-charcoal leading-tight mb-6">
+                        Cita Rasa <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brick-600 via-brick-500 to-warm-600">Lombok</span>
+                        di Jantung <span class="text-transparent bg-clip-text bg-gradient-to-r from-warm-600 to-brick-600">Cipete</span>
+                    </h1>
+
+                    <p class="reveal reveal-delay-2 text-lg sm:text-xl text-charcoal/70 mb-8 max-w-xl mx-auto lg:mx-0">
+                        Nikmati keaslian ayam taliwang bakar madu dan plecing kangkung khas Lombok dalam suasana tradisional yang hangat dan family-friendly.
+                    </p>
+
+                    <div class="reveal reveal-delay-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="https://wa.me/6281388554140" target="_blank" rel="noopener" class="btn-primary text-white font-semibold py-4 px-8 rounded-xl text-lg inline-flex items-center justify-center gap-2 shadow-lg">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            Pesan Sekarang
+                        </a>
+                        <a href="#menu" class="btn-secondary text-brick-600 font-semibold py-4 px-8 rounded-xl text-lg inline-flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                            </svg>
+                            Lihat Menu
+                        </a>
+                    </div>
+
+                    <!-- Quick Info -->
+                    <div class="reveal reveal-delay-4 mt-10 flex flex-wrap gap-6 justify-center lg:justify-start">
+                        <div class="flex items-center gap-2 text-charcoal/70">
+                            <svg class="w-5 h-5 text-brick-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="text-sm font-medium">Buka 09.00 - Tutup</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-charcoal/70">
+                            <svg class="w-5 h-5 text-brick-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="text-sm font-medium">Jl. Cipete Raya No.12</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-charcoal/70">
+                            <svg class="w-5 h-5 text-warm-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-sm font-medium">Harga Terjangkau</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="order-1 lg:order-2 relative">
+                    <div class="reveal relative">
+                        <!-- Main dish image -->
+                        <div class="relative aspect-square max-w-lg mx-auto">
+                            <div class="absolute inset-0 bg-gradient-to-br from-brick-400/30 to-warm-400/30 rounded-3xl transform rotate-6"></div>
+                            <div class="relative bg-gradient-to-br from-cream-200 to-cream-300 rounded-3xl overflow-hidden shadow-2xl">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=600&h=600&fit=crop&crop=center" 
+                                    alt="Ayam Taliwang Bakar Madu - Hidangan ayam bakar khas Lombok dengan bumbu pedas manis yang menggugah selera"
+                                    class="w-full h-full object-cover"
+                                    loading="eager"
+                                >
+                                <!-- Overlay badge -->
+                                <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-xl shadow-lg">
+                                    <span class="text-sm font-semibold text-brick-600">Menu Favorit</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating accent images -->
+                        <div class="absolute -bottom-6 -left-6 w-32 h-32 float-2 rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=200&h=200&fit=crop" 
+                                alt="Plecing Kangkung"
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                        <div class="absolute -top-4 -right-4 w-28 h-28 float-3 rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+                            <img 
+                                src="https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?w=200&h=200&fit=crop" 
+                                alt="Sate Ayam"
+                                class="w-full h-full object-cover"
+                                loading="lazy"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#tentang" class="flex flex-col items-center gap-2 text-charcoal/50 hover:text-brick-600 transition-colors" aria-label="Scroll ke bawah">
+                <span class="text-xs font-medium">Scroll</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang" class="py-20 lg:py-32 relative overflow-hidden bg-gradient-to-b from-cream-100 to-cream-50">
+        <div class="ornament float-1 -top-20 -right-20 w-64 h-64 rounded-full bg-brick-300 blur-3xl opacity-10"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Images Grid -->
+                <div class="reveal relative">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=500&fit=crop" 
+                                    alt="Suasana restoran Ayam Taliwang As'ad"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="aspect-square rounded-2xl overflow-hidden shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&h=300&fit=crop" 
+                                    alt="Hidangan di meja"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-8">
+                            <div class="aspect-square rounded-2xl overflow-hidden shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=400&fit=crop" 
+                                    alt="Area lesehan tradisional"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    loading="lazy"
+                                >
+                            </div>
+                            <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-lg">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400&h=500&fit=crop" 
+                                    alt="Keluarga menikmati makanan"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    loading="lazy"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience badge -->
+                    <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-white px-6 py-4 rounded-2xl shadow-xl border border-cream-200">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-gradient-to-br from-brick-500 to-warm-600 rounded-xl flex items-center justify-center">
+                                <span class="text-white font-display text-2xl font-bold">10+</span>
+                            </div>
+                            <div>
+                                <span class="block text-charcoal font-semibold">Tahun Pengalaman</span>
+                                <span class="text-sm text-charcoal/60">Melayani cita rasa autentik</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="lg:pl-8">
+                    <div class="reveal">
+                        <span class="inline-block text-brick-600 font-semibold text-sm tracking-wider uppercase mb-4">Tentang Kami</span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-6 leading-tight">
+                            Warisan Kuliner <br>
+                            <span class="text-brick-600">Lombok</span> di Jakarta
+                        </h2>
+                    </div>
+
+                    <div class="reveal reveal-delay-1 space-y-4 text-charcoal/70 text-lg">
+                        <p>
+                            <strong class="text-charcoal">Ayam Taliwang As'ad</strong> lahir dari kecintaan mendalam terhadap warisan kuliner Lombok. Bermula dari resep turun-temurun keluarga, kami membawa keaslian cita rasa Nusa Tenggara Barat ke jantung Jakarta Selatan.
+                        </p>
+                        <p>
+                            Setiap hidangan kami dibuat dengan bumbu pilihan dan ayam segar, dipanggang dengan teknik tradisional yang menghasilkan tekstur kulit garing dan daging juicy yang khas. Plecing kangkung kami? Dibuat dengan sambal tomat Lombok asli yang pedasnya menggugah.
+                        </p>
+                        <p>
+                            Dengan pilihan tempat duduk <strong class="text-charcoal">lesehan</strong> dan <strong class="text-charcoal">meja/kursi/sofa</strong>, kami menghadirkan suasana tradisional yang nyaman untuk keluarga dan teman-teman berkumpul.
+                        </p>
+                    </div>
+
+                    <div class="reveal reveal-delay-2 mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="bg-cream-200 rounded-xl p-4 text-center">
+                            <div class="w-10 h-10 mx-auto mb-2 bg-brick-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">Makan di Tempat</span>
+                        </div>
+                        <div class="bg-cream-200 rounded-xl p-4 text-center">
+                            <div class="w-10 h-10 mx-auto mb-2 bg-warm-500 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">Bawa Pulang</span>
+                        </div>
+                        <div class="bg-cream-200 rounded-xl p-4 text-center">
+                            <div class="w-10 h-10 mx-auto mb-2 bg-brick-600 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <span class="text-sm font-medium text-charcoal">Antar Tanpa Bertemu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 lg:py-32 relative bg-charcoal">
+        <!-- Background pattern -->
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\' fill-rule=\'evenodd\'%3E%3Cpath d=\'M0 40L40 0H20L0 20M40 40V20L20 40\'/%3E%3C/g%3E%3C/svg%3E');"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="reveal">
+                    <span class="inline-block text-warm-400 font-semibold text-sm tracking-wider uppercase mb-4">Menu Kami</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+                        Hidangan Khas <span class="text-warm-400">Lombok</span>
+                    </h2>
+                    <p class="text-cream-300 text-lg max-w-2xl mx-auto">
+                        Setiap hidangan dibuat dengan resep otentik dan bumbu pilihan langsung dari Lombok
+                    </p>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="menuGrid">
+                <!-- Menu items will be rendered by JS -->
+            </div>
+
+            <!-- CTA -->
+            <div class="reveal text-center mt-12">
+                <p class="text-cream-300 mb-4">Lihat menu lengkap dan harga terbaru</p>
+                <a href="https://wa.me/6281388554140?text=Halo,%20saya%20ingin%20melihat%20menu%20lengkap" target="_blank" rel="noopener" class="btn-primary text-white font-semibold py-4 px-8 rounded-xl text-lg inline-flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Tanya Menu via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Section -->
+    <section id="galeri" class="py-20 lg:py-32 relative overflow-hidden bg-gradient-to-b from-cream-50 to-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="reveal">
+                    <span class="inline-block text-brick-600 font-semibold text-sm tracking-wider uppercase mb-4">Galeri</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-4">
+                        Momen di <span class="text-brick-600">As'ad</span>
+                    </h2>
+                    <p class="text-charcoal/60 text-lg max-w-2xl mx-auto">
+                        Suasana hangat, hidangan lezat, dan kebersamaan yang tak terlupakan
+                    </p>
+                </div>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="galleryGrid">
+                <!-- Gallery items will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Ulasan Section -->
+    <section id="ulasan" class="py-20 lg:py-32 relative bg-gradient-to-br from-cream-100 via-warm-50 to-cream-100">
+        <div class="ornament float-2 top-20 left-10 w-48 h-48 rounded-full bg-brick-300 blur-3xl opacity-10"></div>
+        <div class="ornament float-3 bottom-20 right-10 w-56 h-56 rounded-full bg-warm-300 blur-3xl opacity-10"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="reveal">
+                    <span class="inline-block text-brick-600 font-semibold text-sm tracking-wider uppercase mb-4">Ulasan Pelanggan</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-4">
+                        Apa Kata <span class="text-brick-600">Mereka</span>
+                    </h2>
+                    
+                    <!-- Overall Rating -->
+                    <div class="flex items-center justify-center gap-3 mt-6">
+                        <div class="flex items-center gap-1">
+                            <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            <svg class="w-6 h-6 star-filled" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span class="text-2xl font-bold text-charcoal">4.5</span>
+                        <span class="text-charcoal/60">dari 823 ulasan Google</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reviews Grid -->
+            <div class="grid md:grid-cols-3 gap-6 lg:gap-8" id="reviewsGrid">
+                <!-- Reviews will be rendered by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi & Kontak Section -->
+    <section id="kontak" class="py-20 lg:py-32 relative bg-gradient-to-b from-cream-100 to-cream-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="reveal">
+                    <span class="inline-block text-brick-600 font-semibold text-sm tracking-wider uppercase mb-4">Kunjungi Kami</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal mb-4">
+                        Lokasi & <span class="text-brick-600">Kontak</span>
+                    </h2>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Contact Info -->
+                <div class="reveal space-y-6">
+                    <!-- Address Card -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-cream-200">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brick-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-brick-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-charcoal mb-1">Alamat</h3>
+                                <p class="text-charcoal/70">Jl. Cipete Raya No.12</p>
+                                <p class="text-charcoal/70">Cipete Selatan, Cilandak</p>
+                                <p class="text-charcoal/70">Jakarta Selatan 12410</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hours Card -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-cream-200">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-warm-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-warm-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-charcoal mb-1">Jam Operasional</h3>
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                    <span class="text-green-600 font-medium text-sm">Buka Sekarang</span>
+                                </div>
+                                <p class="text-charcoal/70">Senin - Minggu</p>
+                                <p class="text-charcoal font-semibold">09.00 - Tutup</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Card -->
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border border-cream-200">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 bg-brick-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-brick-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-charcoal mb-1">Telepon / WhatsApp</h3>
+                                <a href="tel:081388554140" class="text-brick-600 font-semibold hover:text-brick-700 transition-colors">0813-8855-4140</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="flex items-center gap-4">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="flex items-center gap-3 bg-gradient-to-r from-purple-600 to-pink-500 text-white px-6 py-4 rounded-xl hover:shadow-lg transition-all hover:-translate-y-1" aria-label="Follow kami di Instagram">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                            <span class="font-semibold">Follow Instagram</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/6281388554140?text=Halo,%20saya%20ingin%20pesan%20makanan" target="_blank" rel="noopener" class="btn-primary text-white font-semibold py-4 px-6 rounded-xl text-center flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                            Pesan via WhatsApp
+                        </a>
+                        <a href="https://maps.google.com/?q=-6.2814,106.7967" target="_blank" rel="noopener" class="btn-secondary text-brick-600 font-semibold py-4 px-6 rounded-xl text-center flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                            Petunjuk Arah
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="reveal reveal-delay-2">
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-cream-200 h-full min-h-[400px]">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.0!2d106.7967!3d-6.2814!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTYnNTMuMCJTIDEwNsKwNDcnNDguMCJF!5e0!3m2!1sen!2sid!4v1600000000000!5m2!1sen!2sid"
+                            width="100%" 
+                            height="100%" 
+                            style="border:0; min-height: 400px;" 
+                            allowfullscreen="" 
+                            loading="lazy"
+                            title="Lokasi Ayam Taliwang As'ad di Google Maps"
+                            referrerpolicy="no-referrer-when-downgrade"
+                        ></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-cream-100 py-12 lg:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                <!-- Brand -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brick-500 to-brick-700 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C8.43 2 5.23 3.54 3.01 6L12 22l8.99-16C18.78 3.55 15.57 2 12 2zm0 2c2.45 0 4.68.9 6.4 2.39L12 17.3 5.6 6.39C7.32 4.9 9.55 4 12 4zm0 2c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="font-display text-xl font-bold text-white">Ayam Taliwang</span>
+                            <span class="block text-warm-400 text-sm font-semibold">AS'AD</span>
+                        </div>
+                    </div>
+                    <p class="text-cream-300 mb-6 max-w-md">
+                        Membawa keaslian cita rasa Lombok ke Jakarta sejak 2014. Ayam bakar madu dan plecing kangkung dengan bumbu otentik.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="w-10 h-10 bg-cream-100/10 rounded-lg flex items-center justify-center hover:bg-brick-600 transition-colors" aria-label="Instagram">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://wa.me/6281388554140" target="_blank" rel="noopener" class="w-10 h-10 bg-cream-100/10 rounded-lg flex items-center justify-center hover:bg-green-600 transition-colors" aria-label="WhatsApp">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-white mb-4">Navigasi</h3>
+                    <nav class="space-y-3">
+                        <a href="#tentang" class="block text-cream-300 hover:text-warm-400 transition-colors">Tentang Kami</a>
+                        <a href="#menu" class="block text-cream-300 hover:text-warm-400 transition-colors">Menu</a>
+                        <a href="#galeri" class="block text-cream-300 hover:text-warm-400 transition-colors">Galeri</a>
+                        <a href="#ulasan" class="block text-cream-300 hover:text-warm-400 transition-colors">Ulasan</a>
+                        <a href="#kontak" class="block text-cream-300 hover:text-warm-400 transition-colors">Kontak</a>
+                    </nav>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-semibold text-white mb-4">Kontak</h3>
+                    <div class="space-y-3 text-cream-300">
+                        <p>Jl. Cipete Raya No.12</p>
+                        <p>Jakarta Selatan 12410</p>
+                        <a href="tel:081388554140" class="block hover:text-warm-400 transition-colors">0813-8855-4140</a>
+                        <p>Senin - Minggu: 09.00 - Tutup</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-cream-100/10 mt-12 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-cream-400 text-sm text-center md:text-left">
+                    2024 Ayam Taliwang As'ad. Hak cipta dilindungi.
+                </p>
+                <div class="flex items-center gap-2 text-cream-400 text-sm">
+                    <svg class="w-4 h-4 star-filled" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                    </svg>
+                    <span>4.5/5 dari 823 ulasan Google</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== DATA ====================
+        const menuItems = [
+            {
+                id: 1,
+                name: 'Ayam Taliwang Bakar Madu',
+                description: 'Ayam bakar dengan balutan madu manis dan bumbu taliwang khas Lombok yang pedas gurih',
+                price: 'Rp 45.000',
+                image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=400&h=300&fit=crop',
+                popular: true,
+                category: 'Unggulan'
+            },
+            {
+                id: 2,
+                name: 'Plecing Kangkung',
+                description: 'Kangkung segar dengan sambal tomat Lombok pedas, terasi, dan kelapa parut',
+                price: 'Rp 18.000',
+                image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&h=300&fit=crop',
+                popular: true,
+                category: 'Unggulan'
+            },
+            {
+                id: 3,
+                name: 'Sate Ayam Madura',
+                description: 'Sate ayam empuk dengan bumbu kacang khas Madura dan kecap manis',
+                price: 'Rp 28.000',
+                image: 'https://images.unsplash.com/photo-1569058242567-93de6f36f8eb?w=400&h=300&fit=crop',
+                popular: false,
+                category: 'Sate'
+            },
+            {
+                id: 4,
+                name: 'Nasi Lemak Taliwang',
+                description: 'Nasi lemak dengan santan, ayam taliwang, sambal, dan pelengkap lengkap',
+                price: 'Rp 38.000',
+                image: 'https://images.unsplash.com/photo-1512069772995-ec65ed45afd6?w=400&h=300&fit=crop',
+                popular: false,
+                category: 'Nasi'
+            },
+            {
+                id: 5,
+                name: 'Ikan Goreng Sambal Matah',
+                description: 'Ikan goreng crispy dengan sambal matah segar bawang merah dan serai',
+                price: 'Rp 55.000',
+                image: 'https://images.unsplash.com/photo-1580476262798-bddd9f4b7369?w=400&h=300&fit=crop',
+                popular: false,
+                category: 'Ikan'
+            },
+            {
+                id: 6,
+                name: 'Es Kelapa Muda',
+                description: 'Kelapa muda segar dengan es serut dan sirup gula merah alami',
+                price: 'Rp 15.000',
+                image: 'https://images.unsplash.com/photo-1536057222397-e51987ee3e8d?w=400&h=300&fit=crop',
+                popular: false,
+                category: 'Minuman'
+            }
+        ];
+
+        const galleryImages = [
+            { src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=500&fit=crop', alt: 'Suasana restoran', span: 'row-span-2' },
+            { src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop', alt: 'Hidangan di meja', span: '' },
+            { src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=300&fit=crop', alt: 'Interior restoran', span: '' },
+            { src: 'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400&h=300&fit=crop', alt: 'Momen keluarga', span: '' },
+            { src: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=500&fit=crop', alt: 'Area lesehan', span: 'row-span-2' },
+            { src: 'https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=400&h=300&fit=crop', alt: 'Dapur terbuka', span: '' },
+            { src: 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=400&h=300&fit=crop', alt: 'Presentasi makanan', span: '' },
+        ];
+
+        const reviews = [
+            {
+                id: 1,
+                name: 'Ratna Dewi',
+                avatar: 'RD',
+                rating: 5,
+                text: 'Ayam taliwangnya juara banget! Bumbunya meresap sampai ke dalam, pedesnya pas. Plecing kangkung juga fresh dan sambalnya mantap. Pasti balik lagi!',
+                date: '2 minggu lalu',
+                verified: true
+            },
+            {
+                id: 2,
+                name: 'Budi Santoso',
+                avatar: 'BS',
+                rating: 5,
+                text: 'Tempatnya nyaman, ada lesehan juga jadi cocok buat gathering keluarga. Pelayanan ramah, makanannya enak semua. Recommended banget!',
+                date: '1 bulan lalu',
+                verified: true
+            },
+            {
+                id: 3,
+                name: 'Siti Aminah',
+                avatar: 'SA',
+                rating: 4,
+                text: 'Nasi lemak taliwang-nya unik dan lezat. Perpaduan rasa yang pas. Harga juga terjangkau untuk porsi yang besar. Worth it!',
+                date: '3 minggu lalu',
+                verified: true
+            }
+        ];
+
+        // ==================== DOM ELEMENTS ====================
+        const menuGrid = document.getElementById('menuGrid');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const reviewsGrid = document.getElementById('reviewsGrid');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+
+        // ==================== RENDER FUNCTIONS ====================
+        function renderMenu() {
+            if (!menuGrid) return;
+            menuGrid.innerHTML = menuItems.map((item, index) => `
+                <article class="menu-card reveal reveal-delay-${(index % 4) + 1} bg-white rounded-2xl overflow-hidden shadow-lg border border-cream-200">
+                    <div class="relative aspect-[4/3] overflow-hidden">
+                        <img 
+                            src="${item.image}" 
+                            alt="${item.name}"
+                            class="w-full h-full object-cover"
+                            loading="lazy"
+                        >
+                        ${item.popular ? `
+                            <div class="absolute top-4 left-4 badge-popular text-white text-xs font-semibold px-3 py-1 rounded-full">
+                                Populer
+                            </div>
+                        ` : ''}
+                        <div class="absolute bottom-4 right-4 bg-white/95 backdrop-blur-sm px-3 py-1 rounded-lg shadow-md">
+                            <span class="text-brick-600 font-semibold text-sm">${item.category}</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-display text-lg font-bold text-charcoal mb-2">${item.name}</h3>
+                        <p class="text-charcoal/60 text-sm mb-4 line-clamp-2">${item.description}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-brick-600 font-bold text-lg">${item.price}</span>
+                            <button class="bg-brick-50 hover:bg-brick-100 text-brick-600 font-medium px-4 py-2 rounded-lg transition-colors text-sm" aria-label="Tambah ${item.name} ke pesanan">
+                                Tambah
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderGallery() {
+            if (!galleryGrid) return;
+            galleryGrid.innerHTML = galleryImages.map((img, index) => `
+                <div class="gallery-item reveal reveal-delay-${(index % 4) + 1} relative aspect-square ${img.span} rounded-2xl overflow-hidden cursor-pointer group">
+                    <img 
+                        src="${img.src}" 
+                        alt="${img.alt}"
+                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        loading="lazy"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <span class="absolute bottom-4 left-4 text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">${img.alt}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderReviews() {
+            if (!reviewsGrid) return;
+            reviewsGrid.innerHTML = reviews.map((review, index) => `
+                <article class="reveal reveal-delay-${index + 1} bg-white rounded-2xl p-6 shadow-lg border border-cream-200 hover:shadow-xl transition-shadow">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brick-500 to-warm-500 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+                            ${review.avatar}
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h3 class="font-semibold text-charcoal">${review.name}</h3>
+                                ${review.verified ? `
+                                    <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                ` : ''}
+                            </div>
+                            <div class="flex items-center gap-1">
+                                ${Array.from({length: 5}, (_, i) => `
+                                    <svg class="w-4 h-4 ${i < review.rating ? 'star-filled' : 'text-gray-300'}" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                `).join('')}
+                                <span class="text-charcoal/50 text-sm ml-2">${review.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-charcoal/70 leading-relaxed">"${review.text}"</p>
+                </article>
+            `).join('');
+        }
+
+        // ==================== SCROLL REVEAL ====================
+        function initScrollReveal() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // ==================== MOBILE MENU ====================
+        function initMobileMenu() {
+            if (!mobileMenuBtn || !mobileMenu || !closeMobileMenu) return;
+
+            function openMenu() {
+                mobileMenu.classList.add('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeMobileMenu.addEventListener('click', closeMenu);
+
+            // Close menu when clicking nav links
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+
+            // Close menu on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                    closeMenu();
+                }
+            });
+
+            // Close menu when clicking outside
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) {
+                    closeMenu();
+                }
+            });
+        }
+
+        // ==================== SMOOTH SCROLL ====================
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // ==================== PARALLAX EFFECT ====================
+        function initParallax() {
+            const heroBg = document.querySelector('.hero-bg');
+            if (!heroBg) return;
+
+            let ticking = false;
+            
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrollY = window.pageYOffset;
+                        const maxScroll = window.innerHeight;
+                        
+                        if (scrollY < maxScroll) {
+                            heroBg.style.transform = `translateY(${scrollY * 0.3}px)`;
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            });
+        }
+
+        // ==================== CHECK OPEN STATUS ====================
+        function checkOpenStatus() {
+            const now = new Date();
+            const hours = now.getHours();
+            const isOpen = hours >= 9;
+            
+            const statusElements = document.querySelectorAll('.open-status');
+            statusElements.forEach(el => {
+                if (isOpen) {
+                    el.innerHTML = '<span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span><span class="text-green-600 font-medium text-sm">Buka Sekarang</span>';
+                } else {
+                    el.innerHTML = '<span class="inline-block w-2 h-2 bg-gray-400 rounded-full"></span><span class="text-gray-600 font-medium text-sm">Tutup</span>';
+                }
+            });
+        }
+
+        // ==================== INITIALIZE ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render content
+            renderMenu();
+            renderGallery();
+            renderReviews();
+            
+            // Initialize features
+            initScrollReveal();
+            initMobileMenu();
+            initSmoothScroll();
+            initParallax();
+            checkOpenStatus();
+        });
+
+        // Re-run scroll reveal after dynamic content is loaded
+        window.addEventListener('load', () => {
+            initScrollReveal();
+        });
+    </script>
+</body>
+</html>
